@@ -1,0 +1,239 @@
+:root {
+  color-scheme: only light;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e7ebf0;
+  color: #1b2638;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.menu-bar {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #f4f6fb 0%, #dfe5ef 100%);
+  border-bottom: 1px solid #c3cbd9;
+  padding: 8px 12px;
+  gap: 8px;
+  align-items: center;
+}
+
+.menu-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-bar button,
+.menu-bar select {
+  border: 1px solid #8a9aaa;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #e8eef5 100%);
+  color: #1b2638;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  top: 0;
+  font-weight: 500;
+}
+
+.menu-bar button:hover,
+.menu-bar select:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f0 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  top: -3px;
+  transform: scale(1.02);
+}
+
+.menu-bar button:active {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 8px rgba(0, 0, 0, 0.1), inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+  top: 4px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #d5dce8 100%);
+  transform: scale(0.98);
+}
+
+.menu-bar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  top: 0;
+  transform: scale(1);
+}
+
+
+.menu-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.main-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.file-list {
+  flex: 0 0 auto;
+  width: 240px;
+  background: #eef3fb;
+  border-right: 1px solid #c3cbd9;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: auto;
+  position: relative;
+}
+
+.file-list-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #223047;
+}
+
+.file-item.active {
+  background: #dfe7fb;
+  font-weight: 600;
+}
+
+.file-item:hover {
+  background: #eef4ff;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-dirty {
+  color: #b33;
+  margin-left: 8px;
+}
+
+.editor-area {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 20;
+}
+
+.resizer:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.tab-strip {
+  display: flex;
+  align-items: center;
+  background: #f0f4fb;
+  border-bottom: 1px solid #c3cbd9;
+  padding: 4px 8px;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.tab-button {
+  position: relative;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px 4px 0 0;
+  background: #dde3f0;
+  color: #1b2638;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.tab-button.active {
+  background: #fff;
+  border-color: #a5b1ce #a5b1ce transparent;
+  font-weight: 600;
+}
+
+.tab-button:hover {
+  background: #e6ebf6;
+}
+
+.tab-close {
+  margin-left: 8px;
+  color: #6b7383;
+  font-weight: 700;
+}
+
+.tab-close:hover {
+  color: #1b2638;
+}
+
+.editor-container {
+  flex: 1;
+  min-height: 0;
+}
+
+.empty-editor {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5b6575;
+  font-size: 1rem;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  background: linear-gradient(180deg, #f4f6fb 0%, #dfe5ef 100%);
+  border-top: 1px solid #c3cbd9;
+}
+
+.status-bar span {
+  color: #334058;
+}
+
+@media (max-width: 720px) {
+  .menu-bar {
+    flex-wrap: wrap;
+  }
+}
